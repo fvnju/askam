@@ -1,69 +1,145 @@
-# askam
+# Askam - AI-Powered Search Engine
 
-This project was created with [Better-T-Stack](https://github.com/AmanVarshney01/create-better-t-stack), a modern TypeScript stack that combines React, TanStack Start, Self, TRPC, and more.
+An intelligent search engine that combines web search results with AI-generated summaries powered by Google Gemini.
+
+![Askam Preview](./docs/preview.png)
 
 ## Features
 
-- **TypeScript** - For type safety and improved developer experience
-- **TanStack Start** - SSR framework with TanStack Router
-- **TailwindCSS** - Utility-first CSS for rapid UI development
-- **shadcn/ui** - Reusable UI components
-- **tRPC** - End-to-end type-safe APIs
-- **Drizzle** - TypeScript-first ORM
-- **PostgreSQL** - Database engine
-- **Authentication** - Better-Auth
-- **Turborepo** - Optimized monorepo build system
+- **AI-Powered Summaries**: Get instant, intelligent summaries of search results
+- **Real-time Streaming**: Watch AI responses generate in real-time
+- **Customizable Settings**: Control theme, search region, and AI verbosity
+- **Source Citations**: Every AI response includes linked sources
+- **Search History**: Local search history with quick access
+- **Keyboard Shortcuts**: Fast navigation with keyboard support
+- **Responsive Design**: Beautiful UI that works on all devices
+
+## Tech Stack
+
+- **Framework**: Next.js 15 (App Router)
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **Components**: Shadcn/UI + Radix Primitives
+- **AI**: Google Gemini (`@google/genai`)
+- **Search API**: Serper API
+- **Icons**: Hugeicons
 
 ## Getting Started
 
-First, install the dependencies:
+### Prerequisites
 
-```bash
-bun install
-```
-## Database Setup
+- Node.js 18+
+- pnpm (recommended) or npm
+- A [Google AI Studio](https://aistudio.google.com/) API key
+- A [Serper](https://serper.dev/) API key
 
-This project uses PostgreSQL with Drizzle ORM.
+### Setup Instructions
 
-1. Make sure you have a PostgreSQL database set up.
-2. Update your `apps/web/.env` file with your PostgreSQL connection details.
+1. **Clone the repository**
 
-3. Apply the schema to your database:
-```bash
-bun run db:push
-```
+   ```bash
+   git clone https://github.com/your-username/askam.git
+   cd askam
+   ```
 
+2. **Remove existing git history (optional - for your own project)**
 
-Then, run the development server:
+   ```bash
+   rm -rf .git
+   git init
+   git add .
+   git commit -m "Initial commit"
+   ```
 
-```bash
-bun run dev
-```
+3. **Install dependencies**
 
-Open [http://localhost:3001](http://localhost:3001) in your browser to see your fullstack application.
+   ```bash
+   pnpm install
+   # or
+   npm install
+   ```
 
+4. **Set up environment variables**
 
+   Create a `.env` file in the root directory:
 
+   ```env
+   GEMINI_API_KEY=your_google_gemini_api_key
+   SERPER_KEY=your_serper_api_key
+   ```
 
+5. **Run the development server**
 
+   ```bash
+   pnpm dev
+   # or
+   npm run dev
+   ```
 
+6. **Open your browser**
+
+   Navigate to [http://localhost:3000](http://localhost:3000)
 
 ## Project Structure
 
 ```
 askam/
-├── apps/
-│   └── web/         # Fullstack application (React + TanStack Start)
-├── packages/
-│   ├── api/         # API layer / business logic
-│   ├── auth/        # Authentication configuration & logic
-│   └── db/          # Database schema & queries
+├── app/                    # Next.js App Router pages
+│   ├── api/               # API routes
+│   │   ├── ai/           # AI summarization endpoint
+│   │   └── search/       # Search API endpoint
+│   ├── about/            # About page
+│   ├── privacy/          # Privacy policy
+│   ├── results/          # Search results page
+│   ├── settings/         # User settings
+│   └── terms/            # Terms of service
+├── components/            # React components
+│   ├── ui/               # Shadcn UI components
+│   └── providers.tsx     # App providers
+├── lib/                   # Utilities and hooks
+│   ├── ai/               # AI context building
+│   ├── hooks/            # Custom React hooks
+│   ├── types/            # TypeScript types
+│   └── settings-context.tsx  # Settings state management
+└── public/               # Static assets
 ```
 
-## Available Scripts
+## Environment Variables
 
-- `bun run dev`: Start all applications in development mode
-- `bun run build`: Build all applications
-- `bun run check-types`: Check TypeScript types across all apps
-- `bun run db:push`: Push schema changes to database
-- `bun run db:studio`: Open database studio UI
+| Variable         | Description                            | Required |
+| ---------------- | -------------------------------------- | -------- |
+| `GEMINI_API_KEY` | Google Gemini API key for AI summaries | Yes      |
+| `SERPER_KEY`     | Serper API key for web search          | Yes      |
+
+## Settings
+
+The app includes configurable settings stored in localStorage:
+
+- **Theme**: Light, Dark, or System
+- **Search Region**: 12 regions available
+- **AI Summaries**: Enable/disable AI-generated summaries
+- **Verbosity**: Concise (50-100 words), Balanced (150-250), or Detailed (300-500)
+
+## Keyboard Shortcuts
+
+| Shortcut | Action             |
+| -------- | ------------------ |
+| `/`      | Focus search input |
+| `Esc`    | Clear focus        |
+
+## Scripts
+
+```bash
+pnpm dev      # Start development server
+pnpm build    # Build for production
+pnpm start    # Start production server
+pnpm lint     # Run ESLint
+```
+
+## Contributing
+
+Contributions are welcome! Please open an issue or submit a pull request.
+
+---
+
+Built with ❤️ using Next.js and Google Gemini
